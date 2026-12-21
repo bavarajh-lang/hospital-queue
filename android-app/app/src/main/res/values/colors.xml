@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary_teal">#0B6B63</color>
+    <color name="amber">#F2B84B</color>
+    <color name="app_background">#F4F7F6</color>
+    <color name="text_primary">#16302D</color>
+    <color name="text_secondary">#5F7370</color>
+    <color name="soft_teal">#DDEBE8</color>
 </resources>
