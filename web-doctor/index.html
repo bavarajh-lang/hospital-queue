@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor Assistant</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <div>
+          <h1 class="app-title mb-1">Doctor assistant</h1>
+          <p class="session-info mb-0">General Medicine, Dr. <span id="doctorName">Asha Rao</span></p>
+        </div>
+        <div class="late-chip" role="status">
+          <span class="late-dot" aria-hidden="true"></span>
+          Running 12 min late
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <section class="summary-grid" aria-label="Session summary">
+      <article class="summary-card">
+        <div>
+          <p class="summary-label">Waiting</p>
+          <p class="summary-value" id="waitingCount" aria-live="polite">0</p>
+        </div>
+        <span class="summary-icon waiting-icon" aria-hidden="true"></span>
+      </article>
+      <article class="summary-card">
+        <div>
+          <p class="summary-label">In consultation</p>
+          <p class="summary-value" id="consultationCount" aria-live="polite">0</p>
+        </div>
+        <span class="summary-icon consultation-icon" aria-hidden="true"></span>
+      </article>
+      <article class="summary-card">
+        <div>
+          <p class="summary-label">Done</p>
+          <p class="summary-value" id="doneCount" aria-live="polite">0</p>
+        </div>
+        <span class="summary-icon done-icon" aria-hidden="true"></span>
+      </article>
+      <article class="summary-card">
+        <div>
+          <p class="summary-label">No-shows</p>
+          <p class="summary-value" id="noShowCount" aria-live="polite">0</p>
+        </div>
+        <span class="summary-icon no-show-icon" aria-hidden="true"></span>
+      </article>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="queue-card" aria-labelledby="queueHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow mb-1">Today</p>
+            <h2 id="queueHeading" class="section-title mb-0">Patient queue</h2>
+          </div>
+          <span class="patient-total" id="patientTotal">5 patients</span>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Filter patient queue">
+          <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="waiting">Waiting</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="done">Done</button>
+        </div>
+        <div class="queue-columns" aria-hidden="true">
+          <span>Patient</span>
+          <span>Status</span>
+          <span>Predicted start</span>
+          <span></span>
+        </div>
+        <div id="patientQueue" class="patient-list"></div>
+      </section>
+
+      <aside class="controls-card" aria-labelledby="controlsHeading">
+        <h2 id="controlsHeading" class="controls-title">Session controls</h2>
+        <button id="doctorArrivedBtn" class="control-btn arrived-btn" type="button">
+          <span class="control-check" aria-hidden="true">✓</span>
+          Doctor arrived
+        </button>
+        <button id="breakBtn" class="control-btn" type="button">Start break</button>
+        <button id="resumeBtn" class="control-btn" type="button" disabled>Resume</button>
+        <button id="endBtn" class="control-btn end-btn" type="button">End session</button>
+      </aside>
+    </div>
+  </main>
+
+  <div id="undoToast" class="undo-toast" role="status" aria-live="polite" hidden>
+    <span id="undoMessage">Patient marked as no-show.</span>
+    <button id="undoButton" type="button">Undo</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
