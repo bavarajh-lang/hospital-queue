@@ -1,3 +1,8 @@
+// Protect the prototype page until fake authentication is completed.
+if (sessionStorage.getItem("authenticated") !== "true" || sessionStorage.getItem("role") !== "admin") {
+  window.location.replace("login.html");
+}
+
 // Hard-coded sample data for the prototype.
 const data = {
   sessions: [
@@ -21,11 +26,27 @@ const data = {
     { id: 3, name: "Dr. Lina Shah", department: "Pediatrics", email: "lina.shah@example.com" }
   ],
   users: [
-    { id: 1, name: "Riya Nair", role: "Clinic Admin", email: "riya.nair@example.com" },
-    { id: 2, name: "Kabir Singh", role: "Receptionist", email: "kabir.singh@example.com" },
-    { id: 3, name: "Meera Das", role: "Nurse", email: "meera.das@example.com" }
+    { id: 1, name: "Riya Nair", role: "Clinic Admin", email: "riya.nair@example.com", hospital: "Demo data - Central Hospital", doctor: "" },
+    { id: 2, name: "Kabir Singh", role: "Receptionist", email: "kabir.singh@example.com", hospital: "Demo data - Greenview Clinic", doctor: "" },
+    { id: 3, name: "Meera Das", role: "Assistant", email: "meera.das@example.com", hospital: "Demo data - Central Hospital", doctor: "Dr. Asha Rao" }
   ]
 };
+
+const logoutButton = document.getElementById("logoutButton");
+if (logoutButton) {
+  logoutButton.addEventListener("click", () => {
+    sessionStorage.removeItem("authenticated");
+    sessionStorage.removeItem("role");
+    window.location.replace("login.html");
+  });
+}
+document.querySelectorAll(".mobileLogoutButton").forEach((button) => {
+  button.addEventListener("click", () => {
+    sessionStorage.removeItem("authenticated");
+    sessionStorage.removeItem("role");
+    window.location.replace("login.html");
+  });
+});
 
 const sectionContent = document.getElementById("sectionContent");
 const modalElement = document.getElementById("adminModal");
@@ -59,7 +80,7 @@ function renderSection() {
   if (currentSection === "hospitals") renderListSection("hospitals", "Hospitals");
   if (currentSection === "departments") renderListSection("departments", "Departments");
   if (currentSection === "doctors") renderListSection("doctors", "Doctors");
-  if (currentSection === "users") renderListSection("users", "Users");
+  if (currentSection === "users") renderUsers();
   if (currentSection === "reports") renderReports();
 }
 
@@ -73,6 +94,9 @@ function renderSessions() {
       <button class="primary-btn" type="button" id="addSessionBtn">Add session</button>
     </div>
     <section class="card-panel" aria-label="Clinic sessions">
+      <div class="toolbar">
+        <input class="search-box" id="sessionsSearch" type="search" placeholder="Search sessions" aria-label="Search sessions">
+      </div>
       ${data.sessions.length ? `
         <div class="table-wrap">
           <table class="admin-table">
@@ -86,13 +110,22 @@ function renderSessions() {
   `;
 
   document.getElementById("addSessionBtn").addEventListener("click", () => openSessionModal());
-  renderSessionRows();
+  document.getElementById("sessionsSearch").addEventListener("input", (event) => renderSessionRows(event.target.value));
+  renderSessionRows("");
 }
 
-function renderSessionRows() {
+function renderSessionRows(search = "") {
   const rows = document.getElementById("sessionRows");
   if (!rows) return;
-  rows.innerHTML = data.sessions.map((session) => `
+  const term = search.trim().toLowerCase();
+  const sessions = data.sessions.filter((session) =>
+    Object.values(session).some((value) => String(value).toLowerCase().includes(term))
+  );
+  if (!sessions.length) {
+    rows.innerHTML = `<tr><td colspan="8"><div class="empty-state"><p class="empty-title">No results</p><p class="empty-copy">Try a different search or add a session.</p></div></td></tr>`;
+    return;
+  }
+  rows.innerHTML = sessions.map((session) => `
     <tr>
       <td>${escapeHtml(session.department)}</td>
       <td>${escapeHtml(session.doctor)}</td>
@@ -320,6 +353,128 @@ function openListModal(type, title, item = null) {
     renderListSection(type, title);
   };
   modal.show();
+}
+
+function renderUsers() {
+  sectionContent.innerHTML = `
+    <div class="page-header">
+      <div><h1 class="page-title">Users</h1><p class="page-subtitle">Manage assistant accounts and access records.</p></div>
+    </div>
+    <div class="users-grid">
+      <section class="card-panel assistant-form-card" aria-labelledby="assistantFormTitle">
+        <div class="card-heading"><h2 id="assistantFormTitle" class="monitor-title mb-0">Create assistant account</h2></div>
+        <form id="assistantForm" class="assistant-form" novalidate>
+          ${field("assistantName", "Name", "text")}
+          ${field("assistantEmail", "Email", "email")}
+          ${selectField("assistantHospital", "Hospital", data.hospitals.map((hospital) => hospital.name))}
+          ${selectField("assistantDoctor", "Doctor", data.doctors.map((doctor) => doctor.name))}
+          ${field("assistantPassword", "Temporary password", "password")}
+          <button class="btn btn-primary w-100" type="submit">Create assistant account</button>
+        </form>
+      </section>
+      <section class="card-panel" aria-label="Users">
+        <div class="toolbar">
+          <input class="search-box" id="usersSearch" type="search" placeholder="Search users" aria-label="Search users">
+        </div>
+        <div id="usersRows"></div>
+      </section>
+    </div>
+  `;
+
+  document.getElementById("usersSearch").addEventListener("input", (event) => renderUserRows(event.target.value));
+  document.getElementById("assistantForm").addEventListener("submit", createAssistantAccount);
+  renderUserRows("");
+}
+
+function renderUserRows(search = "") {
+  const container = document.getElementById("usersRows");
+  if (!container) return;
+  const term = search.trim().toLowerCase();
+  const users = data.users.filter((user) =>
+    Object.values(user).some((value) => String(value).toLowerCase().includes(term))
+  );
+
+  if (!users.length) {
+    container.innerHTML = `<div class="empty-state"><p class="empty-title">No users found</p><p class="empty-copy">Try a different search or create an assistant account.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="table-wrap"><table class="admin-table">
+      <thead><tr><th>Name</th><th>Role</th><th>Email</th><th></th></tr></thead>
+      <tbody>${users.map((user) => `
+        <tr>
+          <td><div class="table-person"><span class="avatar avatar-sm">${escapeHtml(initials(user.name))}</span><strong>${escapeHtml(user.name)}</strong></div></td>
+          <td><span class="status-chip ${user.role === "Assistant" ? "status-open" : "status-draft"}">${escapeHtml(user.role)}</span></td>
+          <td>${escapeHtml(user.email)}</td>
+          <td><div class="row-actions"><button class="danger-btn" type="button" data-user-delete="${user.id}">Delete</button></div></td>
+        </tr>`).join("")}</tbody>
+    </table></div>
+  `;
+
+  container.querySelectorAll("[data-user-delete]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = Number(button.dataset.userDelete);
+      const user = data.users.find((entry) => entry.id === id);
+      if (confirm(`Delete ${user.name}?`)) {
+        data.users = data.users.filter((entry) => entry.id !== id);
+        renderUserRows(document.getElementById("usersSearch").value);
+        showToast("User deleted.");
+      }
+    });
+  });
+}
+
+function initials(name) {
+  return name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
+}
+
+function createAssistantAccount(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  clearAssistantErrors(form);
+  if (!form.checkValidity()) {
+    form.classList.add("was-validated");
+    showToast("Please complete all assistant account fields.", "error");
+    return;
+  }
+
+  const values = Object.fromEntries(new FormData(form).entries());
+  const password = values.assistantPassword;
+  if (password.length < 8) {
+    setAssistantError(form, "assistantPassword", "Use at least 8 characters.");
+    showToast("Temporary password must have at least 8 characters.", "error");
+    return;
+  }
+
+  data.users.unshift({
+    id: Date.now(),
+    name: values.assistantName.trim(),
+    role: "Assistant",
+    email: values.assistantEmail.trim(),
+    hospital: values.assistantHospital,
+    doctor: values.assistantDoctor
+  });
+  form.reset();
+  form.classList.remove("was-validated");
+  renderUserRows(document.getElementById("usersSearch").value);
+  showToast("Assistant account created with sample data.");
+}
+
+function clearAssistantErrors(form) {
+  form.querySelectorAll("input, select").forEach((control) => {
+    control.setCustomValidity("");
+    control.classList.remove("is-invalid");
+  });
+  form.classList.remove("was-validated");
+}
+
+function setAssistantError(form, name, message) {
+  const input = form.elements[name];
+  const error = document.getElementById(`${name}Error`);
+  input.setCustomValidity(message);
+  input.classList.add("is-invalid");
+  if (error) error.textContent = message;
 }
 
 function renderReports() {
