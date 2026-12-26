@@ -4,63 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Doctor Assistant</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-  <header class="app-header">
-    <div class="container-fluid px-3 px-lg-4">
+  <header class="navbar navbar-expand-md app-header">
+    <div class="container-xl px-3 px-lg-4">
       <div class="d-flex align-items-center justify-content-between gap-3">
-        <div>
-          <h1 class="app-title mb-1">Doctor assistant</h1>
-          <p class="session-info mb-0">General Medicine, Dr. <span id="doctorName">Asha Rao</span></p>
+        <div class="d-flex align-items-center gap-3">
+          <div class="avatar app-avatar" aria-hidden="true">DA</div>
+          <div>
+            <h1 class="app-title mb-1">Doctor assistant</h1>
+            <p class="session-info mb-0">General Medicine, Dr. <span id="doctorName">Asha Rao</span></p>
+          </div>
         </div>
-        <div class="late-chip" role="status">
-          <span class="late-dot" aria-hidden="true"></span>
-          Running 12 min late
+        <div class="d-flex align-items-center gap-2">
+          <div class="late-chip" role="status">
+            <span class="late-dot" aria-hidden="true"></span>
+            Running 12 min late
+          </div>
+          <div class="dropdown">
+            <button class="btn user-menu" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="avatar avatar-sm">AS</span>
+              <span class="d-none d-sm-inline">Assistant</span>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end">
+              <button id="logoutButton" class="dropdown-item text-danger" type="button">
+                <i class="ti ti-logout me-2" aria-hidden="true"></i>Logout
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="container-fluid px-3 px-lg-4 py-4">
+  <main class="container-xl px-3 px-lg-4 py-4">
     <section class="summary-grid" aria-label="Session summary">
-      <article class="summary-card">
+      <article class="card summary-card">
         <div>
           <p class="summary-label">Waiting</p>
           <p class="summary-value" id="waitingCount" aria-live="polite">0</p>
         </div>
-        <span class="summary-icon waiting-icon" aria-hidden="true"></span>
+        <span class="summary-icon waiting-icon" aria-hidden="true"><i class="ti ti-clock"></i></span>
       </article>
-      <article class="summary-card">
+      <article class="card summary-card">
         <div>
           <p class="summary-label">In consultation</p>
           <p class="summary-value" id="consultationCount" aria-live="polite">0</p>
         </div>
-        <span class="summary-icon consultation-icon" aria-hidden="true"></span>
+        <span class="summary-icon consultation-icon" aria-hidden="true"><i class="ti ti-stethoscope"></i></span>
       </article>
-      <article class="summary-card">
+      <article class="card summary-card">
         <div>
           <p class="summary-label">Done</p>
           <p class="summary-value" id="doneCount" aria-live="polite">0</p>
         </div>
-        <span class="summary-icon done-icon" aria-hidden="true"></span>
+        <span class="summary-icon done-icon" aria-hidden="true"><i class="ti ti-circle-check"></i></span>
       </article>
-      <article class="summary-card">
+      <article class="card summary-card">
         <div>
           <p class="summary-label">No-shows</p>
           <p class="summary-value" id="noShowCount" aria-live="polite">0</p>
         </div>
-        <span class="summary-icon no-show-icon" aria-hidden="true"></span>
+        <span class="summary-icon no-show-icon" aria-hidden="true"><i class="ti ti-user-x"></i></span>
       </article>
     </section>
 
     <div class="dashboard-grid">
-      <section class="queue-card" aria-labelledby="queueHeading">
+      <section class="card queue-card" aria-labelledby="queueHeading">
         <div class="section-heading">
           <div>
             <p class="eyebrow mb-1">Today</p>
@@ -82,7 +99,7 @@
         <div id="patientQueue" class="patient-list"></div>
       </section>
 
-      <aside class="controls-card" aria-labelledby="controlsHeading">
+      <aside class="card controls-card" aria-labelledby="controlsHeading">
         <h2 id="controlsHeading" class="controls-title">Session controls</h2>
         <button id="doctorArrivedBtn" class="control-btn arrived-btn" type="button">
           <span class="control-check" aria-hidden="true">✓</span>
@@ -100,7 +117,7 @@
     <button id="undoButton" type="button">Undo</button>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
