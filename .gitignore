@@ -6,3 +6,7 @@ __pycache__/
 node_modules/
 .ipynb_checkpoints/
 .idea/
+python -m venv .venv
+.venv\Scripts\activate
+pip install flask flask-cors flask-sqlalchemy pymysql python-dotenv
+pip freeze > requirements.txt
