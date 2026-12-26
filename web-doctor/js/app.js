@@ -1,3 +1,17 @@
+// Protect the prototype page until fake authentication is completed.
+if (sessionStorage.getItem("authenticated") !== "true" || sessionStorage.getItem("role") !== "assistant") {
+  window.location.replace("login.html");
+}
+
+const logoutButton = document.getElementById("logoutButton");
+if (logoutButton) {
+  logoutButton.addEventListener("click", () => {
+    sessionStorage.removeItem("authenticated");
+    sessionStorage.removeItem("role");
+    window.location.replace("login.html");
+  });
+}
+
 // Sample patient data for the front-end prototype.
 const patients = [
   { id: 1, name: "Patient A", status: "In consultation", predictedStart: "09:40 to 10:05" },
