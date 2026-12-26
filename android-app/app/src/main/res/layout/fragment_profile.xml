@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardCornerRadius="20dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="2dp"
             app:strokeWidth="0dp">
             <LinearLayout
@@ -143,7 +143,7 @@
             android:layout_marginTop="16dp"
             android:text="@string/logout_button"
             app:backgroundTint="@color/amber"
-            app:cornerRadius="16dp"
+            app:cornerRadius="28dp"
             android:textColor="@color/text_primary" />
     </LinearLayout>
 </ScrollView>

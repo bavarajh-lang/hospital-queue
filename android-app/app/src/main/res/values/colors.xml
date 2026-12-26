@@ -5,7 +5,16 @@
     <color name="primary_teal">#0B6B63</color>
     <color name="amber">#F2B84B</color>
     <color name="app_background">#F4F7F6</color>
-    <color name="text_primary">#16302D</color>
-    <color name="text_secondary">#5F7370</color>
+    <color name="text_primary">#10231F</color>
+    <color name="text_secondary">#4A5B57</color>
     <color name="soft_teal">#DDEBE8</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="primary_container">#D7EEEA</color>
+    <color name="secondary_amber">#F2B84B</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="background">#F4F7F6</color>
+    <color name="outline">#D5E0DD</color>
+    <color name="error">#B3261E</color>
+    <color name="text_primary_modern">#10231F</color>
+    <color name="text_secondary_modern">#4A5B57</color>
 </resources>

@@ -73,6 +73,16 @@
     <string name="transport_car">Car</string>
     <string name="transport_bus">Bus</string>
     <string name="language_english">English</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_title_1">Book without waiting in line</string>
+    <string name="onboarding_text_1">Choose a clinic, department and convenient slot before you arrive.</string>
+    <string name="onboarding_title_2">Know exactly when to leave home</string>
+    <string name="onboarding_text_2">See travel time and a buffer so you have a better chance of arriving on time.</string>
+    <string name="onboarding_title_3">Live queue updates on your phone</string>
+    <string name="onboarding_text_3">Follow predicted waits and your place in the clinic queue.</string>
+    <string name="onboarding_illustration">Onboarding illustration</string>
     <string name="logout_button">Logout</string>
     <string name="demo_name">Demo Patient</string>
     <string name="demo_email">demo@patient.lk</string>
