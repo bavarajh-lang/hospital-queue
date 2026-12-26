@@ -16,4 +16,8 @@
         android:id="@+id/navigation_checkin"
         android:icon="@drawable/ic_qr"
         android:title="@string/tab_checkin" />
+    <item
+        android:id="@+id/navigation_profile"
+        android:icon="@drawable/ic_profile"
+        android:title="@string/tab_profile" />
 </menu>

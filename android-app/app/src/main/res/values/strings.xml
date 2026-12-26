@@ -36,6 +36,64 @@
     <string name="qr_content_description">Sample QR code placeholder</string>
     <string name="qr_instruction">Show this QR at the clinic desk</string>
     <string name="back_to_queue">Back to live queue</string>
+    <string name="tab_profile">Profile</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to manage your clinic visit</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Password</string>
+    <string name="login_button">Login</string>
+    <string name="create_account">Create account</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="forgot_password_dialog">Please contact your hospital admin to reset your password</string>
+    <string name="forgot_password_title">Reset password</string>
+    <string name="dialog_ok">OK</string>
+    <string name="register_title">Create account</string>
+    <string name="full_name_label">Full name</string>
+    <string name="mobile_label">Mobile number</string>
+    <string name="language_label">Preferred language</string>
+    <string name="confirm_password_label">Confirm password</string>
+    <string name="privacy_consent">I accept the privacy notice</string>
+    <string name="register_button">Register</string>
+    <string name="register_success">Account registered successfully</string>
+    <string name="required_error">This field is required</string>
+    <string name="email_error">Enter a valid email address</string>
+    <string name="mobile_error">Enter a valid Sri Lankan mobile number</string>
+    <string name="password_error">Use at least 8 characters with a letter and a number</string>
+    <string name="password_match_error">Passwords do not match</string>
+    <string name="consent_error">Please accept the privacy notice</string>
+    <string name="login_error">Invalid email or password</string>
+    <string name="profile_title">Your profile</string>
+    <string name="profile_name_label">Name</string>
+    <string name="profile_email_label">Email</string>
+    <string name="profile_phone_label">Phone</string>
+    <string name="profile_language_label">Language</string>
+    <string name="transport_label">Transport mode</string>
+    <string name="transport_walk">Walk</string>
+    <string name="transport_bike">Bike</string>
+    <string name="transport_car">Car</string>
+    <string name="transport_bus">Bus</string>
+    <string name="language_english">English</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_title_1">Book without waiting in line</string>
+    <string name="onboarding_text_1">Choose a clinic, department and convenient slot before you arrive.</string>
+    <string name="onboarding_title_2">Know exactly when to leave home</string>
+    <string name="onboarding_text_2">See travel time and a buffer so you have a better chance of arriving on time.</string>
+    <string name="onboarding_title_3">Live queue updates on your phone</string>
+    <string name="onboarding_text_3">Follow predicted waits and your place in the clinic queue.</string>
+    <string name="onboarding_illustration">Onboarding illustration</string>
+    <string name="logout_button">Logout</string>
+    <string name="demo_name">Demo Patient</string>
+    <string name="demo_email">demo@patient.lk</string>
+    <string name="demo_phone">0771234567</string>
+    <string name="profile_icon_description">Profile icon</string>
+
+    <string-array name="languages">
+        <item>English</item>
+        <item>Sinhala</item>
+        <item>Tamil</item>
+    </string-array>
 
     <string-array name="demo_hospitals">
         <item>City General Hospital</item>

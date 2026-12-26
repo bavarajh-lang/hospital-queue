@@ -15,7 +15,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            app:cardCornerRadius="20dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="1dp"
             app:strokeWidth="0dp"
             app:cardBackgroundColor="@color/soft_teal">
@@ -32,7 +32,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardCornerRadius="20dp"
+            app:cardCornerRadius="24dp"
             app:cardElevation="2dp"
             app:strokeWidth="0dp">
             <LinearLayout
@@ -75,6 +75,6 @@
             android:layout_height="56dp"
             android:layout_marginTop="20dp"
             android:text="@string/start_trip"
-            app:cornerRadius="16dp" />
+            app:cornerRadius="28dp" />
     </LinearLayout>
 </ScrollView>

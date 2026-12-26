@@ -2,8 +2,14 @@
     <!-- Keep the patient app in a light theme on every device. -->
     <style name="Base.Theme.HospitalQueue" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary_teal</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/amber</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorSecondary">@color/secondary_amber</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:textColorPrimary">@color/text_primary_modern</item>
+        <item name="android:textColorSecondary">@color/text_secondary_modern</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">@color/app_background</item>
         <item name="android:navigationBarColor">@color/white</item>
